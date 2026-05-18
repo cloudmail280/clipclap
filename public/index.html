@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ClipClap - YouTube Clipper</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="app">
+    <!-- Header -->
+    <header class="header">
+      <div class="logo">
+        <span class="logo-icon">&#9986;</span>
+        <h1>Clip<span class="accent">Clap</span></h1>
+      </div>
+      <p class="tagline">Smart YouTube Clipper &mdash; Cut, Download, Share</p>
+    </header>
+
+    <!-- Main Input Section -->
+    <section class="input-section">
+      <div class="url-input-wrapper">
+        <input type="text" id="urlInput" placeholder="Paste YouTube URL here..." autocomplete="off">
+        <button id="fetchBtn" onclick="fetchVideoInfo()">
+          <span class="btn-text">Analyze</span>
+          <span class="btn-loader hidden"></span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Video Info Section -->
+    <section id="videoSection" class="video-section hidden">
+      <div class="video-card">
+        <div class="video-thumbnail">
+          <img id="videoThumb" src="" alt="Video thumbnail">
+          <span class="video-duration" id="videoDuration"></span>
+        </div>
+        <div class="video-info">
+          <h2 id="videoTitle"></h2>
+          <div class="video-meta">
+            <span id="videoChannel"></span>
+            <span id="videoViews"></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Clip Controls -->
+      <div class="clip-controls">
+        <h3>&#9986; Set Clip Range</h3>
+        <div class="time-slider-container">
+          <div class="range-track" id="rangeTrack">
+            <div class="range-fill" id="rangeFill"></div>
+            <input type="range" id="startSlider" min="0" max="100" value="0" class="range-slider start-slider">
+            <input type="range" id="endSlider" min="0" max="100" value="100" class="range-slider end-slider">
+          </div>
+          <div class="time-labels">
+            <span id="startTimeLabel">00:00</span>
+            <span id="clipDurationLabel" class="clip-duration-badge">Duration: 0s</span>
+            <span id="endTimeLabel">00:00</span>
+          </div>
+        </div>
+
+        <div class="time-inputs">
+          <div class="time-input-group">
+            <label>Start Time</label>
+            <div class="time-input-fields">
+              <input type="number" id="startMin" min="0" value="0" placeholder="min"> :
+              <input type="number" id="startSec" min="0" max="59" value="0" placeholder="sec">
+            </div>
+          </div>
+          <div class="time-input-group">
+            <label>End Time</label>
+            <div class="time-input-fields">
+              <input type="number" id="endMin" min="0" value="0" placeholder="min"> :
+              <input type="number" id="endSec" min="0" max="59" value="0" placeholder="sec">
+            </div>
+          </div>
+        </div>
+
+        <div class="clip-title-input">
+          <label>Clip Title (optional)</label>
+          <input type="text" id="clipTitle" placeholder="My awesome clip">
+        </div>
+
+        <button class="clip-btn" id="clipBtn" onclick="createClip()">
+          <span>&#9986; Create Clip</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Progress Section -->
+    <section id="progressSection" class="progress-section hidden">
+      <div class="progress-card">
+        <div class="progress-header">
+          <span class="progress-status" id="progressStatus">Preparing...</span>
+          <span class="progress-percent" id="progressPercent">0%</span>
+        </div>
+        <div class="progress-bar">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+        <p class="progress-detail" id="progressDetail">Starting clip job...</p>
+      </div>
+    </section>
+
+    <!-- Result Section -->
+    <section id="resultSection" class="result-section hidden">
+      <div class="result-card">
+        <div class="result-icon">&#10003;</div>
+        <h3>Clip Ready!</h3>
+        <video id="resultVideo" controls></video>
+        <a id="downloadLink" class="download-btn" download>
+          &#11015; Download Clip
+        </a>
+      </div>
+    </section>
+
+    <!-- Clips Library -->
+    <section class="library-section">
+      <h3 class="library-title">&#128218; Your Clips</h3>
+      <div id="clipsList" class="clips-list">
+        <p class="empty-state">No clips yet. Create your first one above!</p>
+      </div>
+    </section>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
