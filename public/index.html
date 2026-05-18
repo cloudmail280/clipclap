@@ -46,6 +46,32 @@
         </div>
       </div>
 
+      <!-- Virality Detection -->
+      <div class="virality-section">
+        <div class="virality-header">
+          <h3>&#129504; Smart Virality Detection</h3>
+          <button class="virality-btn" id="viralityBtn" onclick="startViralityAnalysis()">
+            <span class="virality-btn-text">Detect Viral Moments</span>
+            <span class="btn-loader hidden"></span>
+          </button>
+        </div>
+
+        <!-- Virality Progress -->
+        <div id="viralityProgress" class="virality-progress hidden">
+          <div class="virality-progress-bar">
+            <div class="virality-progress-fill" id="viralityProgressFill"></div>
+          </div>
+          <p class="virality-progress-text" id="viralityProgressText">Analyzing...</p>
+        </div>
+
+        <!-- Virality Results -->
+        <div id="viralityResults" class="virality-results hidden">
+          <div class="virality-stats" id="viralityStats"></div>
+          <div class="virality-heatmap" id="viralityHeatmap"></div>
+          <div class="virality-suggestions" id="viralitySuggestions"></div>
+        </div>
+      </div>
+
       <!-- Clip Controls -->
       <div class="clip-controls">
         <h3>&#9986; Set Clip Range</h3>

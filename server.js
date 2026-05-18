@@ -4,6 +4,7 @@ const { v4: uuidv4 } = require('uuid');
 const { spawn, execSync } = require('child_process');
 const path = require('path');
 const fs = require('fs');
+const { analyzeVirality } = require('./lib/virality');
 
 const app = express();
 const PORT = 3000;
@@ -21,6 +22,48 @@ app.use('/clips', express.static(path.join(__dirname, 'clips')));
 
 // Store active jobs
 const jobs = new Map();
+const analysisJobs = new Map();
+
+// Virality Analysis - Start analysis job
+app.post('/api/analyze', async (req, res) => {
+  const { url } = req.body;
+  if (!url) return res.status(400).json({ error: 'URL is required' });
+
+  const jobId = uuidv4();
+  analysisJobs.set(jobId, { status: 'analyzing', progress: 0, step: 'Starting...' });
+  res.json({ jobId, message: 'Analysis started' });
+
+  // Run analysis in background
+  (async () => {
+    try {
+      analysisJobs.set(jobId, { status: 'analyzing', progress: 10, step: 'Fetching transcript...' });
+
+      const result = await analyzeVirality(url, { maxSuggestions: 8, minScore: 2 });
+
+      analysisJobs.set(jobId, {
+        status: 'done',
+        progress: 100,
+        step: 'Complete',
+        result
+      });
+    } catch (err) {
+      console.error('Analysis error:', err.message);
+      analysisJobs.set(jobId, {
+        status: 'error',
+        progress: 0,
+        step: 'Failed',
+        error: err.message
+      });
+    }
+  })();
+});
+
+// Virality Analysis - Check status
+app.get('/api/analyze/:jobId', (req, res) => {
+  const job = analysisJobs.get(req.params.jobId);
+  if (!job) return res.status(404).json({ error: 'Analysis job not found' });
+  res.json(job);
+});
 
 // Get video info
 app.post('/api/info', async (req, res) => {
